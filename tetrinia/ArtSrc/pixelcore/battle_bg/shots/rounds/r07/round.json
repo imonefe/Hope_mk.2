@@ -1,0 +1,717 @@
+{
+  "round": 7,
+  "at": 1797257670,
+  "elapsedMin": 5.42,
+  "budgetMin": 45,
+  "pct": 12,
+  "phase": "rounds",
+  "verdict": "NOT DONE at 12 %: 7 open, first: FLAT PLANE — mid: 25 % of its px carry a normal (under 50 %), its light spans 0.4 stops: t; 31 min of look rounds left, capture from min 36",
+  "nextRoundAt": 10,
+  "clock": "C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\.t0",
+  "kind": "still",
+  "kindFrom": "DECISIONS.md",
+  "open": [
+    {
+      "id": "flat-plane",
+      "text": "FLAT PLANE — mid: 25 % of its px carry a normal (under 50 %), its light spans 0.4 stops: the flat parts take one light value. Give every surface on it a FORM (a pitched or yawed plane, a round, a ridged or facet modifier: formPlane, formRound, formRidged) so each px carries a normal and the key models it (surfaces.md, light.md).",
+      "ref": "ref.mjs light 12",
+      "short": "FLAT PLANE — mid: 25 % of its px carry a normal (under 50 %), i…"
+    },
+    {
+      "id": "two-values",
+      "text": "two-values — the near plane (middle-left, 4 % of the frame): its light spans 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); the near plane (middle-right, 4 % of the frame): 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); region colL: 0.30 stops (99 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); and 2 more masses under 0.5 (the mid plane (centre) and region ruins) (a lit and a shade side: 0.5 or more): a mass over 2.5 % of the frame shows a lit and a shade side in the light view; a lone face gets relief, ridges or a second surface (ref.mjs surfaces 10)",
+      "ref": "ref.mjs surfaces 10",
+      "short": "two-values the near plane, middle-left, 4 % of the frame: its light spans 0.30 stops, 100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient on that plane, ref.mjs light 12); the near plane, middle-right, 4 % of the frame: 0.30 stops, 100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient on that plane, ref.mjs light 12); region colL: 0.30 stops, 99 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient on that plane, ref.mjs light 12); and 2 more masses under 0.5, the mid plane (centre and region ruins), a lit and a shade side: 0.5 or more"
+    },
+    {
+      "id": "sky-built",
+      "text": "look sky-built: not ticked",
+      "ref": "ref.mjs scenes 8.9",
+      "short": "sky-built not ticked"
+    },
+    {
+      "id": "own-shadow",
+      "text": "look own-shadow: not ticked",
+      "ref": "ref.mjs light 22",
+      "short": "own-shadow not ticked"
+    },
+    {
+      "id": "reads-at-1x",
+      "text": "look reads-at-1x: not ticked",
+      "ref": "ref.mjs translate 4",
+      "short": "reads-at-1x not ticked"
+    },
+    {
+      "id": "ground-face",
+      "text": "look ground-face: not ticked",
+      "ref": "ref.mjs surfaces 8",
+      "short": "ground-face not ticked"
+    },
+    {
+      "id": "lever:light",
+      "text": "two-values — the near plane (middle-left, 4 % of the frame): its light spans 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); the near plane (middle-right, 4 % of the frame): 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); region colL: 0.30 stops (99 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); and 2 more masses under 0.5 (the mid plane (centre) and region ruins) (a lit and a shade side: 0.5 or more): a mass over 2.5 % of the frame shows a lit and a shade side in the light view; a lone face gets relief, ridges or a second surface (ref.mjs surfaces 10)",
+      "ref": "light.md §7, §12",
+      "short": "lever light: two-values — the near plane (middle-left, 4 % of t…"
+    }
+  ],
+  "shares": {
+    "flat-plane": 13.25,
+    "two-values": 5
+  },
+  "look": {
+    "rows": [
+      {
+        "id": "two-values",
+        "ok": false,
+        "measure": "the near plane (middle-left, 4 % of the frame): its light spans 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); the near plane (middle-right, 4 % of the frame): 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); region colL: 0.30 stops (99 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); and 2 more masses under 0.5 (the mid plane (centre) and region ruins) (a lit and a shade side: 0.5 or more)"
+      },
+      {
+        "id": "headroom",
+        "ok": true,
+        "measure": "0.3 % of the lit px at litClamp 0.7, their commonest colour #ffe79d 100 % of them and 0.2 % of the frame; 17.6 % of the lit px at light 2 or more, their commonest colour #714d50 21 % of them and 1.8 % of the frame (one colour: under 30 % of them, or under 2.5 % of the frame); per surface, the most one colour at the clamp holds of a lit side: 0 %, #d8826e, 0.0 % of the frame (one colour at the clamp: under 60 % of a surface's lit side, or under 1 % of the frame)"
+      },
+      {
+        "id": "plane-shares",
+        "ok": true,
+        "measure": "play 38.8 %, near 8.8 %, mid 13.3 %, far 9.1 %, sky 30.0 %"
+      },
+      {
+        "id": "lamp-ramps",
+        "ok": true,
+        "measure": "prelut and final keep their hues (the largest area that moves: 0 px, limit 30), lamp emissive 115, lamp emissive 115, lights.dither 0.02, no pale pool loses its hue (the largest such area: 0 px, limit 120), no glow ends in a hard edge over the lit cap (0 px together, limit 30), no glow is cut into rings over the sky or a flat plane behind (1 px together, limit 30), no light is ringed (1 thin band the snap made on 4 of a light's 32 rays, 3 at most); a glow over a formed plane behind was not read for rings (44539 px with a normal inside a lamp's radius: a band there can be the form's own)"
+      },
+      {
+        "id": "lone-px",
+        "ok": true,
+        "measure": "0.2 % (limit 1 %)"
+      }
+    ],
+    "items": [
+      {
+        "id": "two-values",
+        "state": "fail",
+        "measure": "the near plane (middle-left, 4 % of the frame): its light spans 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); the near plane (middle-right, 4 % of the frame): 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); region colL: 0.30 stops (99 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); and 2 more masses under 0.5 (the mid plane (centre) and region ruins) (a lit and a shade side: 0.5 or more)"
+      },
+      {
+        "id": "headroom",
+        "state": "ok",
+        "measure": "0.3 % of the lit px at litClamp 0.7, their commonest colour #ffe79d 100 % of them and 0.2 % of the frame; 17.6 % of the lit px at light 2 or more, their commonest colour #714d50 21 % of them and 1.8 % of the frame (one colour: under 30 % of them, or under 2.5 % of the frame); per surface, the most one colour at the clamp holds of a lit side: 0 %, #d8826e, 0.0 % of the frame (one colour at the clamp: under 60 % of a surface's lit side, or under 1 % of the frame)"
+      },
+      {
+        "id": "plane-shares",
+        "state": "ok",
+        "measure": "play 38.8 %, near 8.8 %, mid 13.3 %, far 9.1 %, sky 30.0 %"
+      },
+      {
+        "id": "sky-built",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "lamp-ramps",
+        "state": "ok",
+        "measure": "prelut and final keep their hues (the largest area that moves: 0 px, limit 30), lamp emissive 115, lamp emissive 115, lights.dither 0.02, no pale pool loses its hue (the largest such area: 0 px, limit 120), no glow ends in a hard edge over the lit cap (0 px together, limit 30), no glow is cut into rings over the sky or a flat plane behind (1 px together, limit 30), no light is ringed (1 thin band the snap made on 4 of a light's 32 rays, 3 at most); a glow over a formed plane behind was not read for rings (44539 px with a normal inside a lamp's radius: a band there can be the form's own)"
+      },
+      {
+        "id": "own-shadow",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "reads-at-1x",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "ground-face",
+        "state": "open",
+        "measure": ""
+      },
+      {
+        "id": "lone-px",
+        "state": "ok",
+        "measure": "0.2 % (limit 1 %)"
+      }
+    ]
+  },
+  "complete": "marked COMPLETE in the LOG",
+  "converged": "this frame is back to round 5: a revert",
+  "change": 3.843,
+  "lever": {
+    "id": "light",
+    "title": "the light view alone",
+    "how": "pools that land on things, form inside the shade, no discs or rings (--view lightstops for pools); beams and glows from the engine, not overlays",
+    "ref": "light.md §7, §12",
+    "why": "mid: 25 % of its px carry a normal (under 50 %), its light spans 0.4 stops: the flat parts take one light value"
+  },
+  "levers": {
+    "open": [
+      "figures",
+      "focal",
+      "plain",
+      "light",
+      "framing",
+      "second"
+    ],
+    "spent": [],
+    "worked": {},
+    "kept": false,
+    "reopened": null
+  },
+  "gaps": {
+    "plain": {
+      "gap": 2.736,
+      "text": "one flat region of 9.3 % of the frame",
+      "region": "box 51,284 538x40 #ddcfab, the lower-centre"
+    },
+    "framing": {
+      "gap": 0.407,
+      "text": "dead dark 8×8 blocks 28 %",
+      "region": "the dark crop, upper-left"
+    },
+    "light": {
+      "gap": 1,
+      "text": "two-values — the near plane (middle-left, 4 % of the frame): its light spans 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); the near plane (middle-right, 4 % of the frame): 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); region colL: 0.30 stops (99 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); and 2 more masses under 0.5 (the mid plane (centre) and region ruins) (a lit and a shade side: 0.5 or more): a mass over 2.5 % of the frame shows a lit and a shade side in the light view; a lone face gets relief, ridges or a second surface (ref.mjs surfaces 10)"
+    }
+  },
+  "value": {
+    "now": {
+      "dark": 0,
+      "p5": 21.4,
+      "p50": 27.8,
+      "p95": 85.7,
+      "edge": 7.26
+    },
+    "ref": null,
+    "against": "no reference",
+    "gated": false,
+    "advice": false,
+    "off": false,
+    "washed": false,
+    "items": []
+  },
+  "planes": [
+    {
+      "name": "play",
+      "px": 89287,
+      "share": 38.75303819444444,
+      "sky": false,
+      "normals": 99.20893797354566,
+      "light": 1.114215411143675,
+      "albedo": 1.4783905984379861,
+      "shadow": 0,
+      "shadowFrom": "shadow",
+      "unlit": 56.39342793463774,
+      "judged": 16.89887152777778
+    },
+    {
+      "name": "near",
+      "px": 20372,
+      "share": 8.84201388888889,
+      "sky": false,
+      "normals": 95.22383663852347,
+      "light": 0.5438369008290521,
+      "albedo": 1.9487777315387342,
+      "shadow": null,
+      "shadowFrom": "",
+      "unlit": 0,
+      "judged": 8.84201388888889
+    },
+    {
+      "name": "mid",
+      "px": 30530,
+      "share": 13.250868055555555,
+      "sky": false,
+      "normals": 24.801834261382247,
+      "light": 0.40881856047942194,
+      "albedo": 1.085785714016318,
+      "shadow": null,
+      "shadowFrom": "",
+      "unlit": 0,
+      "judged": 13.250868055555555
+    },
+    {
+      "name": "far",
+      "px": 20987,
+      "share": 9.108940972222221,
+      "sky": false,
+      "normals": 99.98570543669891,
+      "light": 0.50767774004747,
+      "albedo": 0,
+      "shadow": null,
+      "shadowFrom": "",
+      "unlit": 0,
+      "judged": 9.108940972222221
+    },
+    {
+      "name": "sky",
+      "px": 69224,
+      "share": 30.04513888888889,
+      "sky": true,
+      "normals": 0,
+      "light": 0,
+      "albedo": 0.5864134097856856,
+      "shadow": null,
+      "shadowFrom": "",
+      "unlit": 0,
+      "judged": 30.04513888888889
+    }
+  ],
+  "planeHints": [
+    {
+      "id": "normals",
+      "plane": "mid",
+      "gap": 0.503963314772355,
+      "text": "mid: 25 % of its px carry a normal (under 50 %), its light spans 0.4 stops: the flat parts take one light value"
+    }
+  ],
+  "cover": null,
+  "palettes": [
+    {
+      "name": "plan",
+      "count": 162
+    }
+  ],
+  "rows": {
+    "repetition": {
+      "on": "albedo",
+      "cells": 27,
+      "share": 0,
+      "shapes": 50,
+      "rows": 0,
+      "ref": null,
+      "limit": 14,
+      "gap": -1.4,
+      "planes": [
+        {
+          "name": "play",
+          "frame": 38.8,
+          "shapes": 23,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        },
+        {
+          "name": "near",
+          "frame": 8.8,
+          "shapes": 7,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        },
+        {
+          "name": "mid",
+          "frame": 13.3,
+          "shapes": 13,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        },
+        {
+          "name": "far",
+          "frame": 9.1,
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        },
+        {
+          "name": "sky",
+          "frame": 30,
+          "shapes": 5,
+          "repeated": 0,
+          "share": 0,
+          "rows": 0,
+          "region": ""
+        }
+      ],
+      "byRegion": [
+        {
+          "name": "upper-left",
+          "shapes": 3,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "upper-centre",
+          "shapes": 0,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "upper-right",
+          "shapes": 2,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-left",
+          "shapes": 9,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "centre",
+          "shapes": 9,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "middle-right",
+          "shapes": 10,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-left",
+          "shapes": 6,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-centre",
+          "shapes": 3,
+          "repeated": 0,
+          "share": 0
+        },
+        {
+          "name": "lower-right",
+          "shapes": 8,
+          "repeated": 0,
+          "share": 0
+        }
+      ],
+      "items": [
+        {
+          "where": "the frame",
+          "share": 0,
+          "shapes": 50,
+          "rows": 0,
+          "gap": -1.4,
+          "text": "the frame: 0 % of its 50 shapes are one silhouette repeated 4 times or more"
+        }
+      ],
+      "ruled": []
+    },
+    "objects": {
+      "share": 0,
+      "ref": null,
+      "offsets": 0,
+      "copies": 0,
+      "flagged": false,
+      "gap": -1,
+      "text": "",
+      "where": "",
+      "groups": []
+    },
+    "regions": {
+      "plan": "C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\battle_bg\\plan.json",
+      "against": "the plan plan.json (no reference picture: tone and pattern size only)",
+      "view": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "viewWhy": "the scene is one frame",
+      "n": 6,
+      "off": 2,
+      "sheet": "C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\battle_bg\\shots\\rounds\\r07\\regions.png",
+      "skipped": [],
+      "rows": [
+        {
+          "name": "ridge",
+          "shape": "ridge",
+          "ok": false,
+          "accepted": false,
+          "worst": "shadeShare",
+          "gap": 1.1,
+          "now": 0,
+          "ref": null,
+          "hint": "it is one flat tone: give it a form (round, ridged, a pitched plane) or a pattern so the light has something to model",
+          "box": [
+            0,
+            0.27,
+            1,
+            0.37
+          ],
+          "shadow": 0
+        },
+        {
+          "name": "ruins",
+          "shape": "ruins",
+          "ok": false,
+          "accepted": false,
+          "worst": "markSize",
+          "gap": 1.02,
+          "now": 39.7,
+          "ref": 16.2,
+          "hint": "marks read 39.7 units, the plan's cell makes 16.2 here: (1) the cell you built differs from the plan's: write the cell you built into plan.json's pattern.cell; (2) the form's du, dv scale the pattern",
+          "box": [
+            0,
+            0.35,
+            1,
+            0.29
+          ],
+          "shadow": 0
+        },
+        {
+          "name": "ground",
+          "shape": "ground",
+          "ok": true,
+          "accepted": false,
+          "worst": "L",
+          "gap": 0.18,
+          "now": 45.9,
+          "ref": 27,
+          "hint": "it reads 45.9 L, brighter than its material under the plan's key and lamp (43.7; its body tone is 37.3): its body step is lighter than the plan's, or the page's key is stronger than plan.json's light.key. Keep the plan true to what you build",
+          "box": [
+            0,
+            0.62,
+            1,
+            0.12
+          ],
+          "shadow": 0
+        },
+        {
+          "name": "scroll",
+          "shape": "scroll",
+          "ok": true,
+          "accepted": false,
+          "worst": "L",
+          "gap": 0,
+          "now": 83,
+          "ref": 83,
+          "hint": "it reads 83 L, inside what the plan's light gives its material (83 in full shade to 83 turned to the key)",
+          "box": [
+            0.07,
+            0.745,
+            0.86,
+            0.215
+          ],
+          "shadow": 0
+        },
+        {
+          "name": "rollL",
+          "shape": "rollL",
+          "ok": true,
+          "accepted": false,
+          "worst": "L",
+          "gap": 0,
+          "now": 75.6,
+          "ref": 75.6,
+          "hint": "it reads 75.6 L, inside what the plan's light gives its material (75.6 in full shade to 75.6 turned to the key)",
+          "box": [
+            0.035,
+            0.725,
+            0.045,
+            0.255
+          ],
+          "shadow": 0
+        },
+        {
+          "name": "colL",
+          "shape": "colL",
+          "ok": true,
+          "accepted": false,
+          "worst": "L",
+          "gap": 0,
+          "now": 31.8,
+          "ref": 30.6,
+          "hint": "it reads 31.8 L, inside what the plan's light gives its material (19.6 in full shade to 35.5 turned to the key)",
+          "box": [
+            0.02,
+            0.16,
+            0.1,
+            0.5
+          ],
+          "shadow": 0
+        }
+      ]
+    },
+    "layout": null,
+    "farBand": {
+      "px": 71889,
+      "share": 31.2,
+      "now": {
+        "p10": 25.7,
+        "p50": 27.8,
+        "p90": 32.8,
+        "spread": 15.4
+      },
+      "ref": null,
+      "gap": -1,
+      "text": "far band: L spread 15, darks at L 26"
+    },
+    "mid": null,
+    "keyMotion": null,
+    "mass": null,
+    "figureClip": null
+  },
+  "repeat": null,
+  "captureAt": 36,
+  "capture": {
+    "sec": null,
+    "estimate": false,
+    "fresh": true,
+    "file": null
+  },
+  "hud": false,
+  "anchor": {
+    "file": null,
+    "name": "none",
+    "why": "the Anchor line of DECISIONS.md says none",
+    "auto": false,
+    "scale": null,
+    "width": null,
+    "height": null
+  },
+  "photo": null,
+  "key": null,
+  "frame": {
+    "width": 640,
+    "height": 360
+  },
+  "zoom": {
+    "sheet": 1,
+    "crops": 4
+  },
+  "crops": [
+    {
+      "label": "now busy 1 @480,198",
+      "x": 480,
+      "y": 198,
+      "w": 80,
+      "h": 45,
+      "edges": 0.2866666666666667,
+      "lum": 0.2751717983848519,
+      "dark": 0.10194444444444445,
+      "black": 0
+    },
+    {
+      "label": "now busy 2 @80,176",
+      "x": 80,
+      "y": 176,
+      "w": 80,
+      "h": 45,
+      "edges": 0.27805555555555556,
+      "lum": 0.2306842122061385,
+      "dark": 0.12083333333333333,
+      "black": 0
+    },
+    {
+      "label": "now calm @360,110",
+      "x": 360,
+      "y": 110,
+      "w": 80,
+      "h": 45,
+      "edges": 0.018055555555555554,
+      "lum": 0.1531872982904315,
+      "dark": 0.17,
+      "black": 0
+    },
+    {
+      "label": "now dark @0,0",
+      "x": 0,
+      "y": 0,
+      "w": 80,
+      "h": 45,
+      "edges": 0,
+      "lum": 0.09457627810123893,
+      "dark": 1,
+      "black": 0
+    },
+    {
+      "label": "now flat @51,284 538x40",
+      "x": 200,
+      "y": 280,
+      "w": 240,
+      "h": 48
+    }
+  ],
+  "anchorCrops": [],
+  "boxes": [],
+  "figures": [],
+  "lightStats": {
+    "dropped": 0,
+    "candidates": 2,
+    "budget": 12,
+    "inSolid": 0,
+    "ceiling": 0,
+    "cookie": 0,
+    "drift": 0
+  },
+  "lightRange": {
+    "range": 1.4659822829019173,
+    "share": 0.3619889884938496,
+    "p10": 0.5992471575737,
+    "p90": 1.6554292440414429,
+    "n": 89287,
+    "clipped": 26.254661932868167
+  },
+  "life": null,
+  "piloted": false,
+  "pageWarnings": [],
+  "planNotes": [],
+  "numbers": {
+    "flat": {
+      "now": 50.27955928301266,
+      "anchor": null
+    },
+    "contrast": {
+      "now": 0.039215683937072754,
+      "anchor": null
+    },
+    "palette": {
+      "now": 70,
+      "anchor": null
+    },
+    "planeDark": {
+      "now": 34.48394097222222,
+      "anchor": null
+    },
+    "planeMid": {
+      "now": 41.521701388888886,
+      "anchor": null
+    },
+    "planeLight": {
+      "now": 23.99435763888889,
+      "anchor": null
+    },
+    "lumP50": {
+      "now": 0.15331372618675232,
+      "anchor": null
+    },
+    "satP50": {
+      "now": 0.4354838728904724,
+      "anchor": null
+    }
+  },
+  "sheet": "C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\battle_bg\\shots\\rounds\\r07\\sheet.png",
+  "warnings": [
+    "FLAT REGION — one colour holds 9.3 % of the frame (2.50 % at most): box 51,284 538x40 #ddcfab, the lower-centre; the \"now flat\" crop on the sheet shows it. Give it 2–4 large value steps: a form for the key to model, a far shape a step off the haze, a soft pattern in the surface's own u, v, or light that crosses it (surfaces.md, primitives.md; the plain lever).",
+    "round 6 in shots\\LOG.md still has 3 empty difference(s) (\"?\"). Write them now: round.mjs --note --round 6 \"…\" \"…\" \"…\" (from r06/sheet.png and this sheet).",
+    "FLAT PLANE — mid: 25 % of its px carry a normal (under 50 %), its light spans 0.4 stops: the flat parts take one light value. Give every surface on it a FORM (a pitched or yawed plane, a round, a ridged or facet modifier: formPlane, formRound, formRidged) so each px carries a normal and the key models it (surfaces.md, light.md).",
+    "REGIONS — 2 of 6 named region(s) do not read as planned: ridge (it is one flat tone: give it a form (round, ridged, a pitched plane) or a pattern so the light has something to model); ruins (marks read 39.7 units, the plan's cell makes 16.2 here: (1) the cell you built differs from the plan's: write the cell you built into plan.json's pattern.cell; (2) the form's du, dv scale the pattern). A region can pass every whole-frame number and still be the wrong material: open shots\\rounds\\r07\\regions.png (each at 4x), say what each is made of, fix the worst first.",
+    "two-values — the near plane (middle-left, 4 % of the frame): its light spans 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); the near plane (middle-right, 4 % of the frame): 0.30 stops (100 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); region colL: 0.30 stops (99 % of its px carry a normal, in more than one direction: the key is too weak against the fill to model it; a stronger key or less fill (ambient) on that plane, ref.mjs light 12); and 2 more masses under 0.5 (the mid plane (centre) and region ruins) (a lit and a shade side: 0.5 or more): a mass over 2.5 % of the frame shows a lit and a shade side in the light view; a lone face gets relief, ridges or a second surface (ref.mjs surfaces 10)"
+  ],
+  "advice": [
+    "FLAT REGION — one colour holds 9.3 % of the frame (2.50 % at most): box 51,284 538x40 #ddcfab, the lower-centre; the \"now flat\" crop on the sheet shows it. Give it 2–4 large value steps: a form for the key to model, a far shape a step off the haze, a soft pattern in the surface's own u, v, or light that crosses it (surfaces.md, primitives.md; the plain lever).",
+    "round 6 in shots\\LOG.md still has 3 empty difference(s) (\"?\"). Write them now: round.mjs --note --round 6 \"…\" \"…\" \"…\" (from r06/sheet.png and this sheet).",
+    "REGIONS — 2 of 6 named region(s) do not read as planned: ridge (it is one flat tone: give it a form (round, ridged, a pitched plane) or a pattern so the light has something to model); ruins (marks read 39.7 units, the plan's cell makes 16.2 here: (1) the cell you built differs from the plan's: write the cell you built into plan.json's pattern.cell; (2) the form's du, dv scale the pattern). A region can pass every whole-frame number and still be the wrong material: open shots\\rounds\\r07\\regions.png (each at 4x), say what each is made of, fix the worst first."
+  ],
+  "notes": [
+    "this round came 26 s after the last: make a bigger change between rounds (one lever, 1–3 changes), not a tweak per round; shot.mjs is the quick check."
+  ],
+  "next": [
+    "LOOK at shots\\rounds\\r07\\sheet.png and shots\\rounds\\r07\\regions.png (the plan's regions at 4x, 2 off), then: round.mjs --note \"…\" \"…\" \"…\" (the 3 biggest differences from the spec and the plan, biggest first, each with where and its lever; they go under round 7 in shots\\LOG.md)",
+    "DO: fix open item 1 — FLAT PLANE — mid: 25 % of its px carry a normal (under 50 %), its light spans 0.4 stops: the flat parts take one light value. Give every surface on it a FORM (a pitched or yawed plane, a round, a ridged or facet modifier: formPlane, formRound, formRidged) so each px carries a normal and the key models it (surfaces.md, light.md). (ref.mjs light 12) CONVERGED (this frame is back to round 5: a revert): change lever, not done.",
+    "LEVER: READ light.md §7, §12 — the light view alone (mid: 25 % of its px carry a normal (under 50 %), its light spans 0.4 stops: the flat parts take one light value): pools that land on things, form inside the shade, no discs or rings (--view lightstops for pools); beams and glows from the engine, not overlays. Tag notes [light]; round.mjs --done light \"why\" when spent.",
+    "LIST: 5 of 9 look items open (two-values, sky-built, own-shadow, reads-at-1x, …): round.mjs --look",
+    "TIME: next round ~min 10; final capture from min 36 (time it once: record.mjs … --dry-estimate; out/ has a capture of this code). Never wait for the clock: spare minutes go to the lever. CLOCK: started 23:09, read from C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\.t0. Hand over only through round.mjs --handover."
+  ]
+}

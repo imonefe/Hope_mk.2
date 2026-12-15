@@ -1,0 +1,32 @@
+# Unity 자동생성 폴더 (tetrinia 프로젝트)
+/tetrinia/[Ll]ibrary/
+/tetrinia/[Tt]emp/
+/tetrinia/[Oo]bj/
+/tetrinia/[Bb]uild/
+/tetrinia/[Bb]uilds/
+/tetrinia/[Ll]ogs/
+/tetrinia/[Uu]ser[Ss]ettings/
+/tetrinia/[Mm]emoryCaptures/
+/tetrinia/[Rr]ecordings/
+
+# IDE / 개인 설정 파일
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.user
+*.suo
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# 빌드 결과물
+*.apk
+*.aab
+build_moeum.zip
+
+# OS 잡파일
+Thumbs.db
+.DS_Store

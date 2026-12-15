@@ -1,0 +1,226 @@
+{
+  "url": "index.html?paused=1&nohud=1&mute=1",
+  "mode": "time",
+  "fps": 10,
+  "frames": 80,
+  "seconds": 8,
+  "from": 0,
+  "internal": [
+    640,
+    360
+  ],
+  "view": "final",
+  "captureMs": 651897,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "outputs": {
+    "mp4": {
+      "file": "C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\battle_bg\\out\\battle_bg_loop.mp4",
+      "bytes": 138383,
+      "width": 1280,
+      "height": 720,
+      "upscale": 2,
+      "pixFmt": "yuv420p",
+      "chromaSmear": false,
+      "probe": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "10/1",
+        "nb_read_frames": "80"
+      }
+    },
+    "gif": {
+      "file": "C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\battle_bg\\out\\battle_bg_loop.gif",
+      "bytes": 189852,
+      "upscale": 2,
+      "delaysCs": [
+        10
+      ]
+    },
+    "sheet": "C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\battle_bg\\out\\battle_bg_loop.mp4.sheet.png"
+  },
+  "hud": false,
+  "motion": {
+    "file": "C:\\tetrinia\\tetrinia\\ArtSrc\\pixelcore\\battle_bg\\out\\battle_bg_loop.mp4.motion.png",
+    "meanChangedPx": 209.32911392405063,
+    "maxChangedPx": 641,
+    "seamChangedPx": 587,
+    "frames": 80,
+    "px": 230400,
+    "seam": {
+      "verdict": "OK",
+      "mean": 209.32911392405063,
+      "p95": 589,
+      "max": 641,
+      "ratio": 2.804196649936506,
+      "why": "the seam is an ordinary frame step"
+    },
+    "game": false,
+    "camera": "still",
+    "cameraMovedFrames": 0,
+    "cover": {
+      "tiles": 144,
+      "share": 32.6,
+      "pxShare": 1.85,
+      "dead": [
+        {
+          "name": "upper third",
+          "band": "",
+          "share": 0
+        }
+      ]
+    },
+    "masses": [
+      {
+        "name": "play",
+        "frame": 38.8,
+        "moved": 4.78,
+        "soft": null,
+        "travel": 0,
+        "away": null,
+        "verdict": "barely",
+        "stillest": "lower-centre",
+        "stillestMoved": 1.38
+      },
+      {
+        "name": "near",
+        "frame": 8.8,
+        "moved": 0,
+        "soft": null,
+        "travel": 0,
+        "away": null,
+        "verdict": "static",
+        "stillest": "upper-left",
+        "stillestMoved": 0
+      },
+      {
+        "name": "mid",
+        "frame": 13.3,
+        "moved": 0.01,
+        "soft": null,
+        "travel": 0,
+        "away": null,
+        "verdict": "static",
+        "stillest": "middle-left",
+        "stillestMoved": 0
+      },
+      {
+        "name": "far",
+        "frame": 9.1,
+        "moved": 0,
+        "soft": null,
+        "travel": 0,
+        "away": null,
+        "verdict": "static",
+        "stillest": "middle-left",
+        "stillestMoved": 0
+      },
+      {
+        "name": "sky",
+        "frame": 30,
+        "moved": 0,
+        "soft": null,
+        "travel": 0,
+        "away": null,
+        "verdict": "static",
+        "stillest": "upper-left",
+        "stillestMoved": 0
+      }
+    ],
+    "massBy": "planes",
+    "cadence": {
+      "tile": 16,
+      "regions": []
+    }
+  },
+  "look": [
+    {
+      "id": "cadence",
+      "ok": true,
+      "measure": "nothing moves in held steps at a steady rate"
+    }
+  ],
+  "sha1": [
+    "990cc2d3559a3c1e7d8e41eafb31ee51a45d86c8",
+    "09f67eca7d421fb313b14a0247b8728d5ab8b117",
+    "073926c057c70f84f35fb79244c774b76ce7c5c5",
+    "af1a35880e7fd155ced2f20adf7c4823fc05042a",
+    "16d8efd9c6a040669dc0183ec26828b5723c4dfc",
+    "ed74b9581ea1a8545b1462a242ef2be7aa717f70",
+    "b40f8490fa91ceba7c3d572b1f82a55d5b1105e2",
+    "b40f8490fa91ceba7c3d572b1f82a55d5b1105e2",
+    "92a6ec6680053b06c6c93d0c45fd52e6ae601980",
+    "92a6ec6680053b06c6c93d0c45fd52e6ae601980",
+    "93c5d40c181d20e7a8c9d74b4dbc9aa29e0d11d3",
+    "d08cdfc2ee45a2851599bc81e07518a6c6ef25b1",
+    "74916ab32c91b20d009e37c20837331b2d7a52ff",
+    "74916ab32c91b20d009e37c20837331b2d7a52ff",
+    "32d1b05c2f76cc42343eb66ea84d26c90c72c408",
+    "c0fc39f644a22e0eb1dc2a7a9866095a1d59676c",
+    "8955b1ec9b2f737ddb1714a0c8f4ef0aff470cbf",
+    "a3011fc35cfb964609e45ce34e55aa827423aad4",
+    "a3011fc35cfb964609e45ce34e55aa827423aad4",
+    "5a931b0bc45085af2ab9089100e601523d9fa2da",
+    "43950566fdb1e17375fae46086140d3924934d2e",
+    "43950566fdb1e17375fae46086140d3924934d2e",
+    "dc2586802356a5aea7cee254b25be906451cc239",
+    "dc2586802356a5aea7cee254b25be906451cc239",
+    "ee4dc33e8737eeab45ea96acc31c1d34bf1d9feb",
+    "8d3e290c385546c7c6cd1aded413aaf2bf784e56",
+    "8d3e290c385546c7c6cd1aded413aaf2bf784e56",
+    "235bed056cbb13feedc8a11efac95aad434d7fae",
+    "235bed056cbb13feedc8a11efac95aad434d7fae",
+    "fd443ae0449728b271393a75707445af2e74e43c",
+    "d7727be5499fc9781fd8aa125555be94a594d22d",
+    "d7727be5499fc9781fd8aa125555be94a594d22d",
+    "17c6b716aad0f20c84db815cabc303df4b392cba",
+    "17c6b716aad0f20c84db815cabc303df4b392cba",
+    "a6ca0e38172377c807613c96e9e3a9d7007a9139",
+    "a9605a5c95ca54caff09041d725e09ee7fa8a6a9",
+    "a9605a5c95ca54caff09041d725e09ee7fa8a6a9",
+    "28e50524e5eb46a69b564ef8a887d46ed01a447c",
+    "28e50524e5eb46a69b564ef8a887d46ed01a447c",
+    "5b0fef5247feb630b7f3b4290f34d74d12faecb7",
+    "2c77e4fd31bd042408055d079f228238f13dc9e1",
+    "2c77e4fd31bd042408055d079f228238f13dc9e1",
+    "c2c43fba9c65d1e3250f7daff724fe30bc85ac70",
+    "09f67eca7d421fb313b14a0247b8728d5ab8b117",
+    "073926c057c70f84f35fb79244c774b76ce7c5c5",
+    "af1a35880e7fd155ced2f20adf7c4823fc05042a",
+    "af1a35880e7fd155ced2f20adf7c4823fc05042a",
+    "16d8efd9c6a040669dc0183ec26828b5723c4dfc",
+    "b40f8490fa91ceba7c3d572b1f82a55d5b1105e2",
+    "f8ad4ac4077a6df630bf2008be1f2cc02aa9f008",
+    "92a6ec6680053b06c6c93d0c45fd52e6ae601980",
+    "92a6ec6680053b06c6c93d0c45fd52e6ae601980",
+    "bdb16af3c88f0ef2fb26492380cb5b7a97d1e037",
+    "d08cdfc2ee45a2851599bc81e07518a6c6ef25b1",
+    "74916ab32c91b20d009e37c20837331b2d7a52ff",
+    "32d1b05c2f76cc42343eb66ea84d26c90c72c408",
+    "32d1b05c2f76cc42343eb66ea84d26c90c72c408",
+    "2f1c0f2ae26dc2b1b6b399b6144a2a39de2df739",
+    "8955b1ec9b2f737ddb1714a0c8f4ef0aff470cbf",
+    "a3011fc35cfb964609e45ce34e55aa827423aad4",
+    "5a931b0bc45085af2ab9089100e601523d9fa2da",
+    "5a931b0bc45085af2ab9089100e601523d9fa2da",
+    "5bc404d4241cb3954d95e8fec4e5141c06c791ec",
+    "bdee6e0267421dab8e18b7026601d0fe76c0e592",
+    "dc2586802356a5aea7cee254b25be906451cc239",
+    "85ad664fab5726bf0029babbb932833c39d5e59e",
+    "85ad664fab5726bf0029babbb932833c39d5e59e",
+    "ee4dc33e8737eeab45ea96acc31c1d34bf1d9feb",
+    "7633d7444c703d20df556dfd543ff00f37631014",
+    "235bed056cbb13feedc8a11efac95aad434d7fae",
+    "208081114fe51f56d9524de3336ade2c5eed4e65",
+    "208081114fe51f56d9524de3336ade2c5eed4e65",
+    "fd443ae0449728b271393a75707445af2e74e43c",
+    "72cffa8f4daffa7d6f54287a7e9d2dd058e31e90",
+    "17c6b716aad0f20c84db815cabc303df4b392cba",
+    "8079e7951b085cce12676fa36b1fc05e8ac65cfe",
+    "8079e7951b085cce12676fa36b1fc05e8ac65cfe",
+    "a6ca0e38172377c807613c96e9e3a9d7007a9139",
+    "82ac4339b1fc1294447cf35c1b9cb76848ee3f9c",
+    "28e50524e5eb46a69b564ef8a887d46ed01a447c"
+  ]
+}
