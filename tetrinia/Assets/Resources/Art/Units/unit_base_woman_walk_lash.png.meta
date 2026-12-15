@@ -1,0 +1,817 @@
+fileFormatVersion: 2
+guid: 29df6a0c96c92b54aa2bedc85fdc8589
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1374013853689313882
+    second: unit_base_woman_walk_lash_0
+  - first:
+      213: 6490910988089170541
+    second: unit_base_woman_walk_lash_1
+  - first:
+      213: -7579684712937915531
+    second: unit_base_woman_walk_lash_2
+  - first:
+      213: -7961735795204701539
+    second: unit_base_woman_walk_lash_3
+  - first:
+      213: 7274091457895656188
+    second: unit_base_woman_walk_lash_4
+  - first:
+      213: -2864646221662060576
+    second: unit_base_woman_walk_lash_5
+  - first:
+      213: -3983023458052837558
+    second: unit_base_woman_walk_lash_6
+  - first:
+      213: 9221292560522349588
+    second: unit_base_woman_walk_lash_7
+  - first:
+      213: -5290524978493155470
+    second: unit_base_woman_walk_lash_8
+  - first:
+      213: 5646991516444460869
+    second: unit_base_woman_walk_lash_9
+  - first:
+      213: 8890402657667255234
+    second: unit_base_woman_walk_lash_10
+  - first:
+      213: -4785059491254383716
+    second: unit_base_woman_walk_lash_11
+  - first:
+      213: -7892757156900582447
+    second: unit_base_woman_walk_lash_12
+  - first:
+      213: 698354059309720311
+    second: unit_base_woman_walk_lash_13
+  - first:
+      213: 7739668923587606245
+    second: unit_base_woman_walk_lash_14
+  - first:
+      213: 2941067544976041747
+    second: unit_base_woman_walk_lash_15
+  - first:
+      213: 1517656202605347838
+    second: unit_base_woman_walk_lash_16
+  - first:
+      213: 7530423121695521785
+    second: unit_base_woman_walk_lash_17
+  - first:
+      213: 6688762605255309109
+    second: unit_base_woman_walk_lash_18
+  - first:
+      213: 7777738178078252319
+    second: unit_base_woman_walk_lash_19
+  - first:
+      213: -7158718312218724606
+    second: unit_base_woman_walk_lash_20
+  - first:
+      213: 5868699503531288556
+    second: unit_base_woman_walk_lash_21
+  - first:
+      213: 8850458392044046017
+    second: unit_base_woman_walk_lash_22
+  - first:
+      213: 1528300097473311097
+    second: unit_base_woman_walk_lash_23
+  - first:
+      213: 1364769516375490314
+    second: unit_base_woman_walk_lash_24
+  - first:
+      213: 6761171214497806255
+    second: unit_base_woman_walk_lash_25
+  - first:
+      213: -4007251835246743846
+    second: unit_base_woman_walk_lash_26
+  - first:
+      213: 6805068113760111541
+    second: unit_base_woman_walk_lash_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 549
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5afd91f15a711310800000000000000
+      internalID: 1374013853689313882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_1
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 548
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a1cb14729541a50800000000000000
+      internalID: 6490910988089170541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_2
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 550
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b70e799ec8fc690800000000000000
+      internalID: -7579684712937915531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_3
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 549
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92cf433a7b328190800000000000000
+      internalID: -7961735795204701539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_4
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 551
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfae29324a3c2f460800000000000000
+      internalID: 7274091457895656188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_5
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 550
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0effaae507bbe38d0800000000000000
+      internalID: -2864646221662060576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_6
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 552
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4f66b2944579b8c0800000000000000
+      internalID: -3983023458052837558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_7
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 551
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c03ef2abc98ff70800000000000000
+      internalID: 9221292560522349588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_8
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 407
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 277959dff874496b0800000000000000
+      internalID: -5290524978493155470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_9
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 406
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547015b7dd42e5e40800000000000000
+      internalID: 5646991516444460869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_10
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 406
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cb02702d1e016b70800000000000000
+      internalID: 8890402657667255234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_11
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 405
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9bcbaabebd089db0800000000000000
+      internalID: -4785059491254383716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_12
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 405
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dbc484fe2b477290800000000000000
+      internalID: -7892757156900582447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_13
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 404
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2ab90215d01b900800000000000000
+      internalID: 698354059309720311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_14
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 405
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6b19521e3d86b60800000000000000
+      internalID: 7739668923587606245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_15
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 404
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3172ab68955c0d820800000000000000
+      internalID: 2941067544976041747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_16
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 262
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef3c57f764ccf0510800000000000000
+      internalID: 1517656202605347838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_17
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 261
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fbbc096eef618860800000000000000
+      internalID: 7530423121695521785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_18
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 263
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537b821a62243dc50800000000000000
+      internalID: 6688762605255309109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_19
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 262
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d195c2aa310fb60800000000000000
+      internalID: 7777738178078252319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_20
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 263
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2077e11af9f17ac90800000000000000
+      internalID: -7158718312218724606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_21
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 262
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce76e71da1fc17150800000000000000
+      internalID: 5868699503531288556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_22
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 264
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6092d040523da70800000000000000
+      internalID: 8850458392044046017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_23
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 263
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971771467dc953510800000000000000
+      internalID: 1528300097473311097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_24
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 119
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0fb7dfe4a2a0f210800000000000000
+      internalID: 1364769516375490314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_25
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 118
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7fcb9b56184dd50800000000000000
+      internalID: 6761171214497806255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_26
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 118
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adee59aefa16368c0800000000000000
+      internalID: -4007251835246743846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: unit_base_woman_walk_lash_27
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 117
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bb42090565707e50800000000000000
+      internalID: 6805068113760111541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
