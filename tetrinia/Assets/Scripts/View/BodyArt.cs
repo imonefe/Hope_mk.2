@@ -91,7 +91,13 @@ namespace Tetrinia.View
         public const float BodyWidthRatio = 0.52f;     // 프레임 폭 가운데 몸이 차지하는 비율 (선택 테두리·클릭 범위)
         public const int FootMargin = 3;               // 프레임 아래쪽의 빈 줄 수 (발이 땅에 닿게 피벗을 올린다)
         public const float IdleFrameTime = 0.45f;      // 대기 한 프레임의 길이 (초)
-        public const float WalkCycle = 3.2f;           // 걷기 한 바퀴(두 걸음)에 가는 거리 (칸, 어른 기준)
+        // 걷기 프레임 속도 (초당 장 수). 이동 거리와 상관없이 걷는 동안 이 속도로 넘어간다. 게임 안의 '속도 조절' 창에서 바꾼다
+        public const float DefaultWalkFps = 10f;
+        public static float WalkFps = DefaultWalkFps;
+        // 걷기 프레임을 몇 장마다 한 장씩 쓰는지 (1 = 14장 모두, 2 = 한 장씩 건너뛰어 7장, 3 = 두 장씩 건너뛰어 5장).
+        // 걷는 박자(한 바퀴에 걸리는 시간)는 그대로 두고 그림만 덜 부드럽게 넘긴다. 도트 애니메이션은 장 수가 적어야 도트답다
+        public const int DefaultWalkStep = 2;
+        public static int WalkStep = DefaultWalkStep;
 
         const string StandId = "unit_base_woman", IdleId = "unit_base_woman_idle", WalkId = "unit_base_woman_walk";
 

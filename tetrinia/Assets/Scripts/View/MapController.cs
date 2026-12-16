@@ -74,6 +74,7 @@ namespace Tetrinia.View
             public BodySprites Anim;              // 주민의 베이스 바디 (대기·걷기 프레임). 적과 박스는 null
             public FaceView Face;                 // 몸 위의 얼굴 겹 (눈색·눈매·눈썹)
             public float IdleTime;                // 대기 동작의 시간 (시간이 멈추면 같이 멈춘다)
+            public float WalkTime;                // 걷기 동작의 시간 (움직이는 동안만 흐르고, 배속을 따른다)
         }
 
         class TileView
@@ -182,6 +183,8 @@ namespace Tetrinia.View
         bool lookEditing;                                            // true = 실험용 맵에서 고치는 중(취소 가능), false = 새 주민이라 꼭 정해야 한다
         float lookR, lookG, lookB;                                   // 취소하면 돌아갈 원래 피부색
         float lookEyeR, lookEyeG, lookEyeB;                          // 취소하면 돌아갈 원래 눈 색
+        bool tuneOpen, tuneHeld;                                     // 속도 조절 창이 열려 있는지, 창 안에서 누른 채인지
+        int tuneDrag = -1;                                           // 끌고 있는 막대 (0 이동 속도, 1 걷기 프레임, -1 없음)
         int wallMaterial;                                            // 성벽 창에서 고른 재료
         readonly List<Villager> draft = new List<Villager>();        // 슬롯에 넣어 둔 주민
         readonly List<Villager> candidates = new List<Villager>();   // 슬롯에 넣을 수 있는 주민
@@ -202,6 +205,7 @@ namespace Tetrinia.View
             scroll.DrawPortrait = DrawBattlePortrait;
             Ui.SetupCamera();
             world = Flow.World;
+            LoadTune();
             camX = Flow.MapCamX; camY = Flow.MapCamY; camSize = Flow.MapCamSize;
             var root = transform;
 
@@ -467,7 +471,7 @@ namespace Tetrinia.View
             {
                 // 마우스 휠: 커서가 가리키는 곳을 중심으로 확대·축소
                 float wheel = mouse.scroll.ReadValue().y;
-                if (Mathf.Abs(wheel) > 0.01f)
+                if (Mathf.Abs(wheel) > 0.01f && !scroll.MouseOver())      // 전투 조작판 위에서는 휠이 손패를 스크롤한다
                 {
                     Vector2 gui, before, after;
                     Ui.MousePosition(out gui, out before);
@@ -604,6 +608,9 @@ namespace Tetrinia.View
                 pressed = null; dragging = false; boxing = false;
                 HandleLook(kb); dropMarker.enabled = false; return;
             }
+
+            // 속도 조절 창: 창 안에서 누르거나 막대를 끄는 동안은 맵이 입력을 받지 않는다
+            if (tuneOpen && HandleTune()) { dropMarker.enabled = false; return; }
 
             // 전투 두루마리가 열려 있으면 먼저 입력을 받는다 (Esc는 두루마리부터 닫는다)
             if (scroll.IsOpen)
@@ -1375,8 +1382,9 @@ namespace Tetrinia.View
             if (view.Lying) set = 0;
             else if (view.Moving)
             {
-                float cycle = BodyArt.WalkCycle * a.H / BodyArt.AdultHeight;       // 아이는 보폭이 짧다
-                set = 2; index = Mathf.FloorToInt(view.Walked / cycle * BodyArt.WalkFrames);
+                view.WalkTime += Time.deltaTime * Flow.Speed;
+                int step = Mathf.Max(1, BodyArt.WalkStep);                       // 건너뛰는 간격만큼 같은 그림을 오래 보여 준다 (박자는 그대로)
+                set = 2; index = Mathf.FloorToInt(view.WalkTime * BodyArt.WalkFps / step) * step % BodyArt.WalkFrames;
             }
             else { set = 1; index = Mathf.FloorToInt(view.IdleTime / BodyArt.IdleFrameTime); }
             var s = a.Pick(set, index);
@@ -1606,6 +1614,7 @@ namespace Tetrinia.View
                 Ui.Fill(nr, new Color(0f, 0f, 0f, 0.7f));
                 GUI.Label(nr, notice, Ui.Centered);
             }
+            if (tuneOpen) DrawTune();
             if (world.AwaitingOmen) DrawOmen();
             else if (lookPerson != null) DrawLook();
 
@@ -2114,6 +2123,7 @@ namespace Tetrinia.View
         Rect TerrainButtonRect() { return Ui.HudRect(-16.4f, 7.4f, 6.8f, 0.9f); }
         Rect TestSpawnButtonRect() { return Ui.HudRect(-16.4f, 6.35f, 6.8f, 0.9f); }
         Rect TestBirthButtonRect() { return Ui.HudRect(-16.4f, 5.3f, 6.8f, 0.9f); }
+        Rect TuneButtonRect() { return Ui.HudRect(-16.4f, world.Sandbox ? 4.25f : 6.35f, 6.8f, 0.9f); }
         Rect MenuButtonRect() { return Ui.HudRect(18.0f, 9.45f, 3.6f, 0.8f); }
 
         /// <summary>화면 위쪽의 유물·유적 버튼, 유적 레이어의 나가기 버튼, 왼쪽의 주민·지형 수정 버튼, 아래쪽의 지형 수정 도구.</summary>
@@ -2142,6 +2152,7 @@ namespace Tetrinia.View
                 if (world.SpawnTestBirth() == null) { notice = "지상에 쉬고 있는 성인이 둘 이상 있어야 합니다"; noticeTime = 2.5f; }
                 return true;
             }
+            if (!Flow.RuinView && TuneButtonRect().Contains(gui)) { tuneOpen = !tuneOpen; tuneDrag = -1; tuneHeld = false; return true; }
             if (!Flow.RuinView)
             {
                 if (PeopleButtonRect().Contains(gui))
@@ -2194,6 +2205,7 @@ namespace Tetrinia.View
                 Ui.Button(TerrainButtonRect(), Flow.TerrainMode ? "지형 수정 끄기" : "지형 수정", Flow.TerrainMode ? ButtonGold : ButtonDark);
                 if (world.Sandbox) Ui.Button(TestSpawnButtonRect(), "적 불러오기 (시험)", ButtonRed);
                 if (world.Sandbox) Ui.Button(TestBirthButtonRect(), "아이 태어나기 (시험)", ButtonBlue);
+                Ui.Button(TuneButtonRect(), "속도 조절", tuneOpen ? ButtonBlue : ButtonDark);
             }
             Ui.Button(RelicButtonRect(), "유물 " + world.Relics.Count, ButtonDark);
             if (RuinButtonVisible) Ui.Button(RuinButtonRect(), Flow.RuinView ? "기지 보기" : "유적 (탐험 중)", Flow.RuinView ? ButtonBlue : ButtonGold);
@@ -2223,6 +2235,115 @@ namespace Tetrinia.View
             }
             if (world.CanLeaveRuin) Ui.Button(LeaveButtonRect(), "나가기", ButtonGold);
             else Ui.Button(LeaveButtonRect(), "<color=#888888>나가기 (유물을 들고 입구에서)</color>", ButtonDark);
+        }
+
+        // ───────── 속도 조절 창 (주민의 이동 속도와 걷기 프레임 속도) ─────────
+        // 왼쪽의 '속도 조절' 버튼으로 연다. 막대를 끌어 바꾸면 바로 적용되고, 값은 PlayerPrefs에 남아 다음에 켤 때도 그대로다.
+
+        const float TuneSpeedMin = 0.2f, TuneSpeedMax = 6f;      // 이동 속도 (어른 기준, 초당 칸)
+        const float TuneFpsMin = 1f, TuneFpsMax = 24f;           // 걷기 프레임 (초당 장)
+        const float AdultMoveSpeed = 10f;                        // People.BuildDef의 어른 이동 속도 (배율을 초당 칸으로 보여 주려고)
+        const string TuneSpeedKey = "tune.villagerSpeed", TuneFpsKey = "tune.walkFps", TuneStepKey = "tune.walkStep";
+
+        static Rect TuneRect() { return Ui.HudRect(-5.4f, 3.0f, 14.4f, 5.0f); }
+        static Rect TuneSliderRect(int i) { return Ui.HudRect(-4.2f, 3.4f - i * 1.3f, 7.6f, 0.36f); }
+        static Rect TuneResetRect() { return Ui.HudRect(-8.6f, 1.05f, 4.6f, 0.75f); }
+        static Rect TuneStepRect() { return Ui.HudRect(-2.5f, 1.05f, 7.2f, 0.75f); }
+        static Rect TuneCloseRect() { return Ui.HudRect(1.2f, 5.05f, 0.8f, 0.6f); }
+
+        void LoadTune()
+        {
+            World.VillagerSpeedFactor = Mathf.Clamp(PlayerPrefs.GetFloat(TuneSpeedKey, World.VillagerSpeedFactor), TuneSpeedMin / AdultMoveSpeed, TuneSpeedMax / AdultMoveSpeed);
+            BodyArt.WalkFps = Mathf.Clamp(PlayerPrefs.GetFloat(TuneFpsKey, BodyArt.WalkFps), TuneFpsMin, TuneFpsMax);
+            BodyArt.WalkStep = Mathf.Clamp(PlayerPrefs.GetInt(TuneStepKey, BodyArt.WalkStep), 1, 3);
+            world.ApplyVillagerSpeed();
+        }
+
+        void SaveTune()
+        {
+            PlayerPrefs.SetFloat(TuneSpeedKey, World.VillagerSpeedFactor);
+            PlayerPrefs.SetFloat(TuneFpsKey, BodyArt.WalkFps);
+            PlayerPrefs.SetInt(TuneStepKey, BodyArt.WalkStep);
+            PlayerPrefs.Save();
+        }
+
+        void SetTune(int i, float t)
+        {
+            t = Mathf.Clamp01(t);
+            if (i == 0)
+            {
+                float cells = Mathf.Round(Mathf.Lerp(TuneSpeedMin, TuneSpeedMax, t) * 20f) / 20f;      // 0.05칸 단위
+                World.VillagerSpeedFactor = cells / AdultMoveSpeed;
+                world.ApplyVillagerSpeed();
+            }
+            else BodyArt.WalkFps = Mathf.Round(Mathf.Lerp(TuneFpsMin, TuneFpsMax, t) * 2f) / 2f;        // 0.5장 단위
+        }
+
+        /// <summary>창이 입력을 썼으면 true (맵으로 넘기지 않는다).</summary>
+        bool HandleTune()
+        {
+            var mouse = Mouse.current;
+            Vector2 gui, wp;
+            if (mouse == null || !Ui.MousePosition(out gui, out wp)) return false;
+            if (!mouse.leftButton.isPressed)
+            {
+                if (tuneDrag >= 0) SaveTune();
+                tuneDrag = -1; tuneHeld = false;
+                return false;
+            }
+            if (mouse.leftButton.wasPressedThisFrame)
+            {
+                tuneHeld = TuneRect().Contains(gui);
+                if (!tuneHeld) return false;
+                if (TuneCloseRect().Contains(gui)) { tuneOpen = false; tuneHeld = false; return true; }
+                if (TuneResetRect().Contains(gui))
+                {
+                    World.VillagerSpeedFactor = World.DefaultVillagerSpeedFactor;
+                    BodyArt.WalkFps = BodyArt.DefaultWalkFps;
+                    BodyArt.WalkStep = BodyArt.DefaultWalkStep;
+                    world.ApplyVillagerSpeed();
+                    SaveTune();
+                    return true;
+                }
+                if (TuneStepRect().Contains(gui)) { BodyArt.WalkStep = BodyArt.WalkStep % 3 + 1; SaveTune(); return true; }      // 1 → 2 → 3 → 1
+                for (int i = 0; i < 2; i++)
+                {
+                    var s = TuneSliderRect(i);
+                    var hit = new Rect(s.x - 10f, s.y - s.height * 1.4f, s.width + 20f, s.height * 3.8f);     // 막대보다 넉넉하게 잡힌다
+                    if (hit.Contains(gui)) tuneDrag = i;
+                }
+            }
+            if (tuneDrag >= 0)
+            {
+                var s = TuneSliderRect(tuneDrag);
+                SetTune(tuneDrag, (gui.x - s.x) / s.width);
+            }
+            return tuneHeld;
+        }
+
+        void DrawTune()
+        {
+            Ui.Fill(TuneRect(), PanelBack);
+            Ui.HudText(-5.4f, 5.05f, 10f, 0.7f, "<b>속도 조절</b>  <color=#999999>(주민)</color>");
+            Ui.Button(TuneCloseRect(), "×", ButtonDark);
+            float cells = World.VillagerSpeedFactor * AdultMoveSpeed;
+            DrawTuneRow(0, "이동 속도", cells.ToString("0.00") + "칸/초", Mathf.InverseLerp(TuneSpeedMin, TuneSpeedMax, cells));
+            DrawTuneRow(1, "걷기 프레임", BodyArt.WalkFps.ToString("0.0") + "장/초", Mathf.InverseLerp(TuneFpsMin, TuneFpsMax, BodyArt.WalkFps));
+            Ui.Button(TuneResetRect(), "기본값으로", ButtonGray);
+            int shown = (BodyArt.WalkFrames + BodyArt.WalkStep - 1) / BodyArt.WalkStep;
+            Ui.Button(TuneStepRect(), (BodyArt.WalkStep == 1 ? "프레임 모두 사용" : BodyArt.WalkStep == 2 ? "한 장씩 건너뜀" : "두 장씩 건너뜀") + "  <color=#BBBBBB>(" + shown + "장)</color>", ButtonBlue);
+        }
+
+        void DrawTuneRow(int i, string label, string value, float t)
+        {
+            var s = TuneSliderRect(i);
+            float y = 3.4f - i * 1.3f;
+            Ui.HudText(-10.4f, y, 3.6f, 0.7f, label);
+            Ui.Fill(s, new Color(0f, 0f, 0f, 0.6f));
+            Ui.Fill(new Rect(s.x, s.y, s.width * t, s.height), tuneDrag == i ? SelectColor : new Color(0.45f, 0.6f, 0.85f));
+            float kw = s.height * 0.7f;
+            Ui.Fill(new Rect(s.x + s.width * t - kw / 2f, s.y - s.height * 0.6f, kw, s.height * 2.2f), Color.white);
+            Ui.HudText(0.4f, y, 2.4f, 0.7f, "<b>" + value + "</b>");
         }
 
         // ───────── 외형 정하기 (지금은 피부색) ─────────
@@ -2797,6 +2918,86 @@ namespace Tetrinia.View
                 }
                 if (v.ClassId != null) Ui.Button(TakeItemRect(), v.Class.Item + " 거두기 (무직으로)", ButtonRed);
                 else Ui.HudText(-10.4f, -3.9f, 18f, 0.6f, "<color=#999999>아이템을 주면 직업이 정해집니다</color>");
+            }
+            DrawTileList(v);
+        }
+
+        // ── 시트 오른쪽: 이 주민이 전투에서 받는 타일과 범위 그림
+
+        static Rect TileListRect() { return Ui.HudRect(9.0f, 1.0f, 19.2f, 11.6f); }
+
+        void DrawTileList(Villager v)
+        {
+            Ui.Fill(TileListRect(), PanelBack);
+            Ui.HudText(9.0f, 6.25f, 18.6f, 0.8f, "<b>타일</b>  <color=#999999>장 수 · 대기(초) · <color=#8FB8FF>마나</color> · 효과 · 범위 (파랑 = 자신, 빨강 = 맞는 칸)</color>");
+            var kinds = new List<TileDef>();
+            var counts = new List<int>();
+            kinds.Add(TileCatalog.Move); counts.Add(v.Def.Speed);              // 이동 타일은 덱이 아니라 속도만큼 매 턴 받는다
+            foreach (var t in TileCatalog.BuildDeck(v.Def, true))
+            {
+                int k = kinds.IndexOf(t);
+                if (k < 0) { kinds.Add(t); counts.Add(1); } else counts[k]++;
+            }
+            for (int i = 0; i < kinds.Count && i < 9; i++)
+            {
+                var t = kinds[i];
+                float y = 5.2f - i * 1.12f;
+                var name = Ui.HudRect(1.7f, y, 3.8f, 0.95f);
+                Ui.Fill(name, new Color(t.R, t.G, t.B, 1f));
+                GUI.Label(name, "<color=#20140C><b>" + t.Name + "</b></color>", Ui.Small);
+                Ui.HudText(4.5f, y, 1.6f, 0.7f, "<color=#BBBBBB>×" + counts[i] + (t == TileCatalog.Move ? "/턴" : "") + "</color>");
+                Ui.HudText(6.6f, y, 2.6f, 0.7f, t.Cost + "초" + (t.Mana > 0 ? "  <color=#8FB8FF>" + t.Mana + "</color>" : ""));
+                Ui.HudText(10.3f, y, 4.6f, 0.7f, "<color=#CCCCCC>" + TileEffect(v.Def, t) + "</color>");
+                DrawPattern(Ui.HudRect(15.6f, y, 5.8f, 1.0f), v.Def, t);
+            }
+        }
+
+        static string TileEffect(UnitDef d, TileDef t)
+        {
+            switch (t.Kind)
+            {
+                case TileKind.Move: return "1칸 이동 · 점프 2칸";
+                case TileKind.Guard: return "피해 -" + Mathf.RoundToInt(t.GuardCut * 100f) + "%  " + t.GuardTime.ToString("0.#") + "초";
+                case TileKind.Heal:
+                    return (t.Power > 0f ? "체력 +" + Mathf.RoundToInt(t.Power * 100f) + "%" : "")
+                         + (t.ManaRestore > 0f ? (t.Power > 0f ? " " : "") + "마나 +" + Mathf.RoundToInt(t.ManaRestore * 100f) + "%" : "");
+            }
+            string s = "위력 ×" + t.Power.ToString("0.##") + (t.Hits > 1 ? " ×" + t.Hits + "타" : "");
+            if (BattleSim.IsRanged(d, t)) s += "  사거리 " + BattleSim.RangeOf(d, t);
+            return s;
+        }
+
+        /// <summary>
+        /// 공격 타일의 범위 그림 (옆에서 본 격자, 세로는 필드 높이). 오른쪽이 앞이다.
+        /// 근접: 파랑이 자신(가로 1 × 세로 2), 빨강이 맞는 칸. 원거리: 왼쪽에 자신, 한 칸 띄우고 겨냥한 칸 둘레의 맞는 칸.
+        /// </summary>
+        void DrawPattern(Rect area, UnitDef d, TileDef t)
+        {
+            if (t.Kind != TileKind.Melee && t.Kind != TileKind.Ranged) return;
+            bool ranged = BattleSim.IsRanged(d, t);
+            int c0 = ranged ? -t.Splash : -t.Back;                 // 그릴 칸의 가로 범위 (근접은 자신이 0, 원거리는 겨냥한 칸이 0)
+            int c1 = ranged ? t.Splash + t.Pierce : Mathf.Max(1, t.Reach);
+            int rows = BattleConfig.FieldHeight;
+            int lead = ranged ? 2 : 0;                             // 원거리: 맨 왼쪽에 자신, 그다음 한 칸은 '멀리 떨어져 있다'는 빈칸
+            float cs = Mathf.Floor(Mathf.Min(area.height / rows, area.width / (c1 - c0 + 1 + lead)));
+            if (cs < 3f) return;
+            var blank = new Color(0f, 0f, 0f, 0.4f);
+            var self = new Color(0.45f, 0.65f, 0.95f, 1f);
+            var hit = new Color(0.9f, 0.25f, 0.2f, 1f);
+            for (int r = 0; r < rows; r++)
+            {
+                float py = area.yMax - (r + 1) * cs;
+                if (ranged)
+                {
+                    Ui.Fill(new Rect(area.x, py, cs - 1f, cs - 1f), r <= 1 ? self : blank);
+                    if (r == 0) GUI.Label(new Rect(area.x + cs, py - cs, cs, cs * 2f), "<color=#999999>…</color>", Ui.Small);
+                }
+                for (int c = c0; c <= c1; c++)
+                {
+                    bool mine = !ranged && c == 0;
+                    bool struck = !mine && r >= t.RowLo && r <= t.RowHi;
+                    Ui.Fill(new Rect(area.x + (c - c0 + lead) * cs, py, cs - 1f, cs - 1f), mine && r <= 1 ? self : struck ? hit : blank);
+                }
             }
         }
 

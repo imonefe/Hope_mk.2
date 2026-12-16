@@ -65,9 +65,9 @@ namespace Tetrinia.Village
                 BaseHp = 520f, BaseAttack = 30f, BaseDefense = 6f, BaseMagicDefense = 4f, SpriteId = "unit_squire" },
             new ClassInfo { Id = "rogue", Range = 1, Name = "도적", Item = "단검", Role = Role.Mid,
                 BaseHp = 420f, BaseAttack = 24f, BaseDefense = 2f, BaseMagicDefense = 2f, SpriteId = "unit_dualblade" },
-            new ClassInfo { Id = "mage", Range = 5, Name = "마법사", Item = "지팡이", Role = Role.Back, Magic = true,
+            new ClassInfo { Id = "mage", Range = 8, Name = "마법사", Item = "지팡이", Role = Role.Back, Magic = true,
                 BaseHp = 380f, BaseAttack = 5f, BaseMagicAttack = 10f, BaseDefense = 2f, BaseMagicDefense = 10f, SpriteId = "unit_runecaster" },
-            new ClassInfo { Id = "archer", Range = 7, Name = "궁수", Item = "활", Role = Role.Back,
+            new ClassInfo { Id = "archer", Range = 12, Name = "궁수", Item = "활", Role = Role.Back,
                 BaseHp = 400f, BaseAttack = 20f, BaseDefense = 2f, BaseMagicDefense = 2f, SpriteId = "unit_archer" },
         };
 

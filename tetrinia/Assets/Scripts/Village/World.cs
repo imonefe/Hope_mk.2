@@ -229,7 +229,9 @@ namespace Tetrinia.Village
         public const float TileWidth = 8f;
         public const float RowSpacing = 6.0f, RoomHeight = 4.0f, FirstFloorY = -0.8f;   // 굴 높이 4칸(64px): 키 3칸(48px) 캐릭터가 들어간다
         public const float WanderRange = 45f;       // 주민이 스스로 돌아다니는 범위 (신상 기준)
-        public const float VillagerSpeedFactor = 0.225f;
+        // 주민의 걷는 속도 배율 (이동 속도 10 × 이 값 = 초당 칸 수). 게임 안의 '속도 조절' 창에서 바꿀 수 있어서 상수가 아니다
+        public const float DefaultVillagerSpeedFactor = 0.1125f;
+        public static float VillagerSpeedFactor = DefaultVillagerSpeedFactor;
 
         // 시간: 하루 24시간이 DaySeconds초. 밤은 20시부터 6시까지.
         public const float DaySeconds = 540f;       // 1배속에서 하루가 실제 9분
@@ -247,7 +249,7 @@ namespace Tetrinia.Village
         // 밤 난이도: 낮의 행동과 상관없이 날마다 일정하게 오른다 (임시 수치)
         public const int WaveEvery = 2, WaveMax = 10;         // 적 수 = 일차 ÷ WaveEvery (첫날 밤은 없고, 이틀마다 한 마리씩 는다), 최대 WaveMax
         public const float WaveGrowth = 0.08f;                // 적 수가 WaveMax를 넘는 날부터 하루마다 체력·공격력 +8% (복리)
-        public const float BattleCellWidth = 2.5f;            // 전투 칸 하나의 맵 폭 (유닛 그림 폭보다 넓게 잡아 서로 겹치지 않게 한다)
+        public const float BattleCellWidth = 1.5f;            // 전투 칸 하나의 맵 크기 (가로세로 같다). 유닛의 몸 폭에 맞췄다: 유닛은 가로 1칸 × 세로 2칸
         public const float BattleSlide = 14f;                 // 맵의 유닛이 전투 칸 자리로 따라가는 빠르기 (합류할 때 순간이동하지 않게)
         public const float CoreMaxHp = 100f;
         public const float CoreDamagePerSecond = 1.5f;
@@ -1454,6 +1456,13 @@ namespace Tetrinia.Village
             Looks.SetSkin(v, rng.Next(Looks.NaturalCount));     // 이주민의 외형은 무작위
             Looks.SetEye(v, rng.Next(Looks.Eyes.Length));
             Notices.Add(name + "(" + (child ? "아이" : "성인") + ")이(가) 마을에 찾아왔습니다.");
+        }
+
+        /// <summary>VillagerSpeedFactor를 바꾼 뒤에 부른다: 모든 주민의 걷는 속도를 다시 계산한다.</summary>
+        public void ApplyVillagerSpeed()
+        {
+            for (int i = 0; i < Villagers.Count; i++)
+                if (Villagers[i].Def != null) Villagers[i].Speed = Villagers[i].Def.MoveSpeed * VillagerSpeedFactor;
         }
 
         /// <summary>외형을 다 정했다: 줄에서 빼고 시간을 다시 흐르게 한다.</summary>

@@ -16,6 +16,7 @@ namespace Tetrinia.Battle
         public int Speed = 2;
 
         public float MaxHp = 1000f;
+        public float MaxMana = 100f;          // 최대 마나 (임시 고정값. 나중에 '마나 감응도' 능력치가 정한다). 아군의 직업 스킬 타일이 쓴다
         public float Attack = 40f;
         public float Defense = 20f;           // 물리 피해를 줄인다
         public float MagicAttack = 0f;        // 마법 속성 유닛(Magic)의 공격력
@@ -41,7 +42,7 @@ namespace Tetrinia.Battle
         public int Range;
 
         /// <summary>공격이 닿는 거리 (칸). 무기가 정한 값, 없으면 앞줄 1·가운데 2·뒷줄 6. 대부분의 타일이 이 거리를 쓴다.</summary>
-        public int BaseRange { get { return Range > 0 ? Range : Role == Role.Front ? 1 : Role == Role.Mid ? 2 : 6; } }
+        public int BaseRange { get { return Range > 0 ? Range : Role == Role.Front ? 1 : Role == Role.Mid ? 2 : 10; } }
 
         /// <summary>3칸 넘게 닿으면 떨어져서 싸운다 (적에게 너무 붙지 않고, 성벽 너머로 지원 사격을 한다).</summary>
         public bool Ranged { get { return BaseRange >= 3; } }
@@ -82,7 +83,8 @@ namespace Tetrinia.Battle
     public static class BattleConfig
     {
         // 전투 필드: 옆에서 본 한 줄 (맵 위에서 교전 가운데를 중심으로 놓인다. 칸 하나 = World.BattleCellWidth)
-        public const int FieldWidth = 16, FieldHeight = 10;
+        // 칸은 가로세로 1.5(유닛의 몸 폭). 유닛은 가로 1칸 × 세로 2칸을 차지한다
+        public const int FieldWidth = 26, FieldHeight = 5;
 
         // 턴과 소켓
         public const int Sockets = 10;               // 두루마리의 소켓 수, 그리고 손패를 새로 받는 주기(박자 수)
@@ -90,16 +92,16 @@ namespace Tetrinia.Battle
         public const int HandSize = 10;              // 손패를 받을 때마다 덱에서 뽑는 타일 수 (이동 타일 제외)
 
         // 이동
-        public const int JumpCells = 2;              // 점프 한 번에 움직이는 칸
-        public const float JumpHeight = 2f;          // 점프할 때 뜨는 높이 (칸)
+        public const float JumpHeight = 2f;          // 점프할 때 제자리에서 위로 뜨는 높이 (칸). 점프는 가로로 움직이지 않는다
 
         // 진형: 아군은 왼쪽, 적은 오른쪽. 앞줄·가운데·뒷줄이 처음 서는 칸 (아군 기준, 적은 좌우 반전)
-        public static readonly int[] StartCell = { 6, 4, 2 };
+        public static readonly int[] StartCell = { 10, 7, 4 };
 
         // 피해
         public const float DamageScale = 0.6f;       // 모든 공격에 곱하는 값 (전투 길이 조절용)
 
         // AI
         public const float PotionAt = 0.45f;         // 체력이 이 비율 아래면 포션을 먼저 쓴다
+        public const float ManaPotionAt = 0.3f;      // 마나가 이 비율 아래면 마나 포션을 쓴다
     }
 }

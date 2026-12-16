@@ -15,6 +15,7 @@ namespace Tetrinia.Battle
         public readonly int Index;
 
         public float Hp;
+        public float Mana;                // 지금 마나. 전투를 시작할 때 가득 찬다 (전투 밖에서 저절로 차는 것을 대신하는 임시 처리)
         public bool Dead;
         public bool PlayerControlled;     // 계시 중: AI가 계획을 채우지 않는다
         public float GuardTimer, GuardCut;
@@ -22,6 +23,7 @@ namespace Tetrinia.Battle
 
         // 필드 위의 자리. Cell은 규칙상의 칸, PosX/PosY는 화면에 그릴 위치(칸 단위, PosY는 땅에서 뜬 높이)
         public int Cell;
+        internal int BeatCell;            // 이번 박자가 시작될 때 서 있던 칸 (원거리 공격이 겨냥하는 '1소켓 전의 자리')
         public float PosX, PosY;
         public int Facing = 1;
 
@@ -51,6 +53,7 @@ namespace Tetrinia.Battle
             this.battle = battle;
             Def = def; IsAlly = isAlly; Index = index;
             Hp = def.MaxHp;
+            Mana = def.MaxMana;
             Deck = TileCatalog.BuildDeck(def, isAlly);
             Facing = isAlly ? 1 : -1;
         }
@@ -58,6 +61,41 @@ namespace Tetrinia.Battle
         /// <summary>앞(상대 진영) 방향. 아군 +1, 적 -1.</summary>
         public int Forward { get { return IsAlly ? 1 : -1; } }
         public bool Guarding { get { return GuardTimer > 0f; } }
+
+        /// <summary>지금 몸이 차지한 줄의 아래쪽 (0 = 땅). 유닛은 이 줄과 그 윗줄을 차지한다. 점프 중에는 올라간다.</summary>
+        public int Row { get { return (int)Math.Round(PosY); } }
+
+        // ───────── 마나 ─────────
+
+        /// <summary>마나를 쓰는 유닛인지. 적은 마나를 쓰지 않는다 (스킬을 제한 없이 쓴다).</summary>
+        public bool UsesMana { get { return IsAlly; } }
+
+        /// <summary>소켓에 끼워 둔 타일들이 예약한 마나. 타일이 실행을 시작할 때 실제로 빠진다.</summary>
+        public float ReservedMana
+        {
+            get
+            {
+                float n = 0f;
+                for (int i = 0; i < Hand.Count; i++) if (Hand[i].Placed) n += Hand[i].Def.Mana;
+                return n;
+            }
+        }
+
+        /// <summary>새로 끼우는 데 쓸 수 있는 마나 (지금 마나 - 예약).</summary>
+        public float FreeMana { get { return Mana - ReservedMana; } }
+
+        /// <summary>이 타일을 소켓에 끼울 마나가 있는지. 이미 끼워 둔 타일은 자기 몫을 예약하고 있으므로 옮기는 것은 언제나 된다.</summary>
+        public bool CanAfford(BattleTile tile)
+        {
+            if (!UsesMana || tile.Def.Mana <= 0 || tile.Placed) return true;
+            return FreeMana >= tile.Def.Mana;
+        }
+
+        internal void RestoreMana(float amount)
+        {
+            if (Dead) return;
+            Mana = Math.Min(Def.MaxMana, Mana + amount);
+        }
 
         // ───────── 손패와 소켓 ─────────
 
@@ -115,6 +153,7 @@ namespace Tetrinia.Battle
         public bool Place(BattleTile tile, int socket)
         {
             if (Dead || !Hand.Contains(tile)) return false;
+            if (!CanAfford(tile)) return false;          // 마나가 모자라면 끼울 수 없다
             if (!Fits(tile, socket)) return false;
             tile.Socket = socket;
             return true;
@@ -125,10 +164,10 @@ namespace Tetrinia.Battle
             if (Hand.Contains(tile)) tile.Socket = -1;
         }
 
-        /// <summary>아직 시작하지 않은 타일을 모두 손으로 돌린다. 실행 중인 타일은 그대로 끝까지 간다.</summary>
+        /// <summary>아직 시작하지 않은 타일을 모두 손으로 돌린다. 실행 중인 타일은 그대로 끝까지 간다. 손으로 돌아온 이동 타일은 다시 빈 타일이 된다.</summary>
         public void ClearPlan()
         {
-            for (int i = 0; i < Hand.Count; i++) Hand[i].Socket = -1;
+            for (int i = 0; i < Hand.Count; i++) { Hand[i].Socket = -1; Hand[i].MoveChosen = false; }
         }
 
         /// <summary>박자가 지나면 소켓 줄이 한 칸 당겨진다.</summary>
@@ -137,11 +176,19 @@ namespace Tetrinia.Battle
             for (int i = 0; i < Hand.Count; i++) if (Hand[i].Socket > 0) Hand[i].Socket--;
         }
 
-        /// <summary>이동 타일의 쓰임새를 다음 것으로 바꾼다: 앞으로 → 뒤로 → 앞 점프 → 뒤 점프.</summary>
+        /// <summary>이동 타일의 쓰임새를 정한다.</summary>
+        public void ChooseMove(BattleTile tile, MoveMode mode)
+        {
+            if (!tile.IsMove) return;
+            tile.Mode = mode;
+            tile.MoveChosen = true;
+        }
+
+        /// <summary>이동 타일의 쓰임새를 다음 것으로 바꾼다 (오른쪽 클릭 지름길): 앞으로 → 뒤로 → 점프.</summary>
         public void CycleMove(BattleTile tile)
         {
             if (!tile.IsMove) return;
-            tile.Mode = (MoveMode)(((int)tile.Mode + 1) % 4);
+            ChooseMove(tile, tile.MoveChosen ? (MoveMode)(((int)tile.Mode + 1) % 3) : MoveMode.Forward);
         }
 
         public int FreeSockets

@@ -11,7 +11,8 @@ namespace Tetrinia.Battle
     /// 박자마다 각 유닛은 소켓 0번에 놓인 타일을 시작하고, 소켓 줄은 한 칸씩 앞으로 당겨진다(소켓 0 = 다음 박자).
     /// 10박자마다 모든 유닛이 함께 새 손패를 받는다. 이미 소켓에 놓인 타일은 실행될 때까지 남는다.
     /// 여러 칸짜리 타일은 실행되는 동안 앞쪽 소켓을 잠근다(Busy). 계시(직접 조종)는 실행 중인 타일이 끝난 뒤의 소켓부터 바꿀 수 있다.
-    /// 필드는 옆에서 본 가로 16칸 한 줄이고, 맵의 자리와 1:1로 이어진다(Encounter가 변환한다).
+    /// 필드는 옆에서 본 가로 26칸 × 세로 5칸이고(칸 = 유닛의 몸 폭), 맵의 자리와 1:1로 이어진다(Encounter가 변환한다).
+    /// 유닛은 가로 1칸 × 세로 2칸을 차지하고 땅에 서 있다. 점프하면 잠깐 2칸 위로 뜬다. 공격은 타일마다 정해진 칸들을 때린다(HitArea).
     /// </summary>
     public class BattleSim
     {
@@ -65,10 +66,11 @@ namespace Tetrinia.Battle
                 if (!isAlly) want = BattleConfig.FieldWidth - 1 - want;
             }
             // 무기가 멀리 닿을수록 처음부터 적에게서 떨어져 선다 (원거리는 최대 3칸 뒤로)
-            if (preferCell >= 0) want -= unit.Forward * Math.Min(3, def.BaseRange - 1);
+            if (preferCell >= 0) want -= unit.Forward * Math.Min(5, def.BaseRange - 1);
             want = Math.Max(FieldMin, Math.Min(FieldMax, want));
             unit.Cell = FreeCellNear(want, -unit.Forward);
             unit.PosX = unit.Cell;
+            unit.BeatCell = unit.Cell;
             side.Add(unit);
             unit.Deal(rng, ref serial);
             if (!unit.PlayerControlled) PlanFor(unit);
@@ -153,13 +155,17 @@ namespace Tetrinia.Battle
             var moves = new List<BattleTile>();
             var attacks = new List<BattleTile>();
             var guards = new List<BattleTile>();
-            BattleTile potion = null;
+            BattleTile potion = null, manaPotion = null;
             for (int i = 0; i < u.Hand.Count; i++)
             {
                 var t = u.Hand[i];
                 if (t.IsMove) moves.Add(t);
                 else if (t.Def.Kind == TileKind.Guard) guards.Add(t);
-                else if (t.Def.Kind == TileKind.Heal) { if (potion == null) potion = t; }
+                else if (t.Def.Kind == TileKind.Heal)
+                {
+                    if (t.Def.Power <= 0f) { if (manaPotion == null) manaPotion = t; }      // 마나만 채우는 포션
+                    else if (potion == null) potion = t;
+                }
                 else attacks.Add(t);
             }
             // 소켓 한 칸당 피해가 큰 타일부터
@@ -171,44 +177,47 @@ namespace Tetrinia.Battle
 
             int cursor = u.Busy;
             if (potion != null && u.Hp < u.Def.MaxHp * BattleConfig.PotionAt) Put(u, potion, ref cursor);
+            if (manaPotion != null && u.UsesMana && u.Mana < u.Def.MaxMana * BattleConfig.ManaPotionAt) Put(u, manaPotion, ref cursor);
 
             var foe = NearestFoe(u, u.Cell);
             if (foe == null) return;
             int pos = u.Cell;
             int toward = foe.Cell > pos ? 1 : -1;
             int dist = Math.Abs(foe.Cell - pos);
-            int reach = 1;
-            for (int i = 0; i < attacks.Count; i++) reach = Math.Max(reach, RangeOf(u, attacks[i].Def));
+            int reach = 1, close = int.MaxValue;      // 가장 멀리 닿는 공격과 가장 짧게 닿는 공격의 거리
+            for (int i = 0; i < attacks.Count; i++)
+            {
+                int r = RangeOf(u, attacks[i].Def);
+                reach = Math.Max(reach, r); close = Math.Min(close, r);
+            }
+            if (close == int.MaxValue) close = 1;
 
             int m = 0;
             if (u.Def.Ranged)
             {
-                // 원거리: 적과 거리를 두고(무기 거리에 따라 최대 3칸) 싸운다. 너무 가까우면 물러나고, 닿지 않으면 다가간다
-                int keepAway = Math.Min(3, reach - 1);
+                // 원거리: 적과 거리를 두고(무기 거리에 따라 최대 5칸) 싸운다. 너무 가까우면 물러나고, 닿지 않으면 다가간다
+                int keepAway = Math.Min(5, reach - 1);
                 while (m < moves.Count && dist < keepAway && InField(pos - toward) && cursor < BattleConfig.Sockets)
                 {
-                    SetMove(u, moves[m], -toward, false);
+                    SetMove(u, moves[m], -toward);
                     Put(u, moves[m++], ref cursor);
                     pos -= toward; dist++;
                 }
                 while (m < moves.Count && dist > reach && cursor < BattleConfig.Sockets)
                 {
-                    SetMove(u, moves[m], toward, false);
+                    SetMove(u, moves[m], toward);
                     Put(u, moves[m++], ref cursor);
                     pos += toward; dist--;
                 }
             }
             else
             {
-                // 앞줄·가운데: 닿을 때까지 다가간다. 멀면 점프로 두 칸씩
-                int close = u.Def.BaseRange;
+                // 앞줄·가운데: 가장 짧은 공격이 닿을 때까지 한 칸씩 다가간다 (AI는 아직 점프를 쓰지 않는다)
                 while (m < moves.Count && dist > close && cursor < BattleConfig.Sockets)
                 {
-                    bool jump = dist - close >= BattleConfig.JumpCells;
-                    SetMove(u, moves[m], toward, jump);
+                    SetMove(u, moves[m], toward);
                     Put(u, moves[m++], ref cursor);
-                    int step = jump ? BattleConfig.JumpCells : 1;
-                    pos += toward * step; dist -= step;
+                    pos += toward; dist--;
                 }
             }
 
@@ -219,11 +228,9 @@ namespace Tetrinia.Battle
             if (inReach) for (int i = 0; i < guards.Count; i++) Put(u, guards[i], ref cursor);
         }
 
-        static void SetMove(BattleUnit u, BattleTile tile, int dir, bool jump)
+        static void SetMove(BattleUnit u, BattleTile tile, int dir)
         {
-            bool forward = dir == u.Forward;
-            tile.Mode = jump ? (forward ? MoveMode.JumpForward : MoveMode.JumpBack)
-                             : (forward ? MoveMode.Forward : MoveMode.Back);
+            u.ChooseMove(tile, dir == u.Forward ? MoveMode.Forward : MoveMode.Back);
         }
 
         static void Put(BattleUnit u, BattleTile tile, ref int cursor)
@@ -232,9 +239,92 @@ namespace Tetrinia.Battle
             if (u.Place(tile, cursor)) cursor += tile.Def.Cost;
         }
 
-        public static int RangeOf(BattleUnit u, TileDef def)
+        /// <summary>이 유닛이 이 타일을 원거리 공격으로 쓰는지. 원거리 무기를 든 유닛은 기본 공격도 쏜다.</summary>
+        public static bool IsRanged(UnitDef ud, TileDef def)
         {
-            return def.Range > 0 ? def.Range : u.Def.BaseRange + def.RangeBonus;
+            return def.Kind == TileKind.Ranged || (def.Kind == TileKind.Melee && def.Common && ud.Ranged);
+        }
+
+        /// <summary>공격이 닿는 거리 (칸). 근접은 타일의 Reach, 원거리는 무기 거리 + 타일의 RangeBonus.</summary>
+        public static int RangeOf(UnitDef ud, TileDef def)
+        {
+            return IsRanged(ud, def) ? ud.BaseRange + def.RangeBonus : def.Reach;
+        }
+
+        public static int RangeOf(BattleUnit u, TileDef def) { return RangeOf(u.Def, def); }
+
+        /// <summary>
+        /// from 칸에서 facing(+1 = 칸 번호가 커지는 쪽)을 보고 이 타일로 공격할 때 맞는 칸들: 가로 x0~x1, 세로 y0~y1 (필드 칸).
+        /// 근접은 자기 앞(과 뒤)의 정해진 칸. 원거리는 가장 가까운 적이 1소켓 전에 서 있던 칸(BeatCell)을 겨냥한다.
+        /// 그래서 화살이 맞는 박자에 움직이기 시작한 적은 피한다. preview면 적이 지금 서 있는 칸을 겨냥한 것으로 본다.
+        /// 겨냥할 적이 거리 안에 없으면 false.
+        /// </summary>
+        public bool HitArea(BattleUnit u, TileDef def, int from, int facing, bool preview, out int x0, out int x1, out int y0, out int y1)
+        {
+            y0 = def.RowLo; y1 = def.RowHi; x0 = from; x1 = from;
+            if (!IsRanged(u.Def, def))
+            {
+                int a = def.Back > 0 ? from - facing * def.Back : from + facing;
+                int b = from + facing * Math.Max(1, def.Reach);
+                x0 = Math.Min(a, b); x1 = Math.Max(a, b);
+                return true;
+            }
+            var side = u.IsAlly ? Enemies : Allies;
+            int aim = 0, best = int.MaxValue;
+            for (int i = 0; i < side.Count; i++)
+            {
+                if (side[i].Dead) continue;
+                int c = preview ? side[i].Cell : side[i].BeatCell;
+                int d = Math.Abs(c - from);
+                if (d < best) { best = d; aim = c; }
+            }
+            if (best > RangeOf(u, def)) return false;
+            x0 = aim - def.Splash; x1 = aim + def.Splash;
+            if (aim >= from) x1 += def.Pierce; else x0 -= def.Pierce;
+            return true;
+        }
+
+        /// <summary>
+        /// 소켓에 끼운 타일(또는 실행 중인 타일)이 닿을 칸을 미리 본다: 이동 타일은 도착할 칸, 공격 타일은 맞는 칸.
+        /// 그 타일보다 앞에 끼운 이동 타일만큼 옮겨 간 자리에서, 다른 유닛은 지금 자리에 그대로 있다고 보고 계산한다. 보여 줄 것이 없으면 false.
+        /// </summary>
+        public bool Preview(BattleUnit u, BattleTile tile, out int x0, out int x1, out int y0, out int y1)
+        {
+            x0 = x1 = u.Cell; y0 = 0; y1 = 1;
+            if (u.Dead || tile == null) return false;
+            int cell = u.Cell;
+            if (tile == u.Current)
+            {
+                if (tile.IsMove) { if (tile.IsJump) { y0 = 2; y1 = 3; } return true; }      // 자리는 출발할 때 이미 옮겨져 있다
+            }
+            else
+            {
+                if (!tile.Placed) return false;
+                for (int sck = 0; sck < tile.Socket; sck++)
+                {
+                    var t = u.TileAt(sck);
+                    if (t != null && t != u.Current && t.Socket == sck && t.IsMove) cell = StepPreview(u, t, cell);
+                }
+                if (tile.IsMove)
+                {
+                    cell = StepPreview(u, tile, cell);
+                    x0 = x1 = cell;
+                    if (tile.IsJump && tile.MoveChosen) { y0 = 2; y1 = 3; }
+                    return true;
+                }
+            }
+            if (tile.Def.Kind != TileKind.Melee && tile.Def.Kind != TileKind.Ranged) return false;
+            var foe = NearestFoe(u, cell);
+            int facing = foe == null || foe.Cell == cell ? u.Forward : foe.Cell > cell ? 1 : -1;
+            return HitArea(u, tile.Def, cell, facing, true, out x0, out x1, out y0, out y1);
+        }
+
+        int StepPreview(BattleUnit u, BattleTile t, int cell)
+        {
+            if (t.IsJump && t.MoveChosen) return cell;
+            int next = cell + (t.IsForward || !t.MoveChosen ? u.Forward : -u.Forward);
+            var other = UnitAt(next);
+            return InField(next) && (other == null || other == u) ? next : cell;
         }
 
         // ───────── 진행 ─────────
@@ -326,6 +416,7 @@ namespace Tetrinia.Battle
         {
             if (Result != BattleResult.Ongoing) return;
             Beats++;
+            foreach (var unit in AllUnits) unit.BeatCell = unit.Cell;      // 원거리 공격이 겨냥할 '1소켓 전의 자리'
             int n = Math.Max(Allies.Count, Enemies.Count);
             bool allyFirst = Beats % 2 == 0;
             for (int i = 0; i < n; i++)
@@ -351,6 +442,7 @@ namespace Tetrinia.Battle
             // 앞 타일이 아직 덜 끝났으면 (경계 오차) 마무리한다
             if (u.Current != null) { u.PosX = u.Cell; u.PosY = 0f; }
             u.Hand.Remove(t);
+            if (u.UsesMana && t.Def.Mana > 0) u.Mana = Math.Max(0f, u.Mana - t.Def.Mana);      // 예약해 둔 마나가 여기서 실제로 빠진다
             t.Used = true;
             t.Socket = -1;
             u.Current = t;
@@ -364,11 +456,10 @@ namespace Tetrinia.Battle
             switch (t.Def.Kind)
             {
                 case TileKind.Move:
-                    int dir = t.IsForward ? u.Forward : -u.Forward;
+                    // 쓰임새를 정하지 않은 채 실행되면 앞으로 간다. 점프는 제자리에서 위로 뛴다
+                    int dir = t.IsForward || !t.MoveChosen ? u.Forward : -u.Forward;
                     int to = u.Cell;
-                    if (t.IsJump && Free(u.Cell + dir * BattleConfig.JumpCells) && !FoeAt(u, u.Cell + dir))
-                        to = u.Cell + dir * BattleConfig.JumpCells;   // 가운데 칸의 아군은 뛰어넘는다 (적은 못 넘는다)
-                    else if (Free(u.Cell + dir)) to = u.Cell + dir;
+                    if (!t.IsJump && Free(u.Cell + dir)) to = u.Cell + dir;
                     u.MoveFrom = u.Cell; u.MoveTo = to;
                     u.Jumping = t.IsJump;
                     u.Cell = to;      // 자리는 출발할 때 미리 맡아 둔다
@@ -379,8 +470,12 @@ namespace Tetrinia.Battle
                     break;
                 case TileKind.Heal:
                     float amount = u.Def.MaxHp * t.Def.Power;
-                    u.Heal(amount);
-                    if (Healed != null) Healed(u, amount);
+                    if (amount > 0f)
+                    {
+                        u.Heal(amount);
+                        if (Healed != null) Healed(u, amount);
+                    }
+                    if (t.Def.ManaRestore > 0f) u.RestoreMana(u.Def.MaxMana * t.Def.ManaRestore);
                     break;
             }
             if (t.Def.Consumable) u.Deck.Remove(t.Def);
@@ -397,28 +492,25 @@ namespace Tetrinia.Battle
 
         void Strike(BattleUnit u, TileDef def)
         {
-            int range = RangeOf(u, def);
             var side = u.IsAlly ? Enemies : Allies;
-            var target = NearestFoe(u, u.Cell);
-            if (target == null || Math.Abs(target.Cell - u.Cell) > range)
+            var near = NearestFoe(u, u.Cell);
+            if (near != null && near.Cell != u.Cell) u.Facing = near.Cell > u.Cell ? 1 : -1;
+            int x0, x1, y0, y1;
+            bool any = false;
+            if (HitArea(u, def, u.Cell, u.Facing, false, out x0, out x1, out y0, out y1))
             {
-                if (Missed != null) Missed(u, def);
-                return;
+                float raw = (u.Def.Magic ? u.Def.MagicAttack : u.Def.Attack) * def.Power * BattleConfig.DamageScale * (def.Common ? 1f : u.Def.SkillPower);
+                for (int i = 0; i < side.Count; i++)
+                {
+                    var other = side[i];
+                    if (other.Dead) continue;
+                    // 그 칸에 있고, 몸(아래 줄 Row와 그 윗줄)이 맞는 줄에 걸쳐 있어야 맞는다. 점프해서 떠 있으면 낮은 공격은 지나간다
+                    if (other.Cell < x0 || other.Cell > x1 || other.Row > y1 || other.Row + 1 < y0) continue;
+                    Hit(u, other, raw, def);
+                    any = true;
+                }
             }
-            u.Facing = target.Cell >= u.Cell ? 1 : -1;
-            float raw = (u.Def.Magic ? u.Def.MagicAttack : u.Def.Attack) * def.Power * BattleConfig.DamageScale * (def.Common ? 1f : u.Def.SkillPower);
-            if (!def.Area) { Hit(u, target, raw, def); return; }
-
-            int center = target.Cell;
-            for (int i = 0; i < side.Count; i++)
-            {
-                var other = side[i];
-                if (other.Dead) continue;
-                bool caught = def.Kind == TileKind.Melee
-                    ? Math.Abs(other.Cell - u.Cell) <= range          // 근접 범위: 닿는 적 전부
-                    : Math.Abs(other.Cell - center) <= 1;             // 원거리 범위: 맞은 적의 옆 칸까지
-                if (caught) Hit(u, other, raw, def);
-            }
+            if (!any && Missed != null) Missed(u, def);
         }
 
         void Hit(BattleUnit attacker, BattleUnit target, float raw, TileDef def)
