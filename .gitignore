@@ -10,3 +10,8 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+tetrinia/Library/
+tetrinia/Temp/
+tetrinia/Logs/
+tetrinia/obj/
+tetrinia/UserSettings/
